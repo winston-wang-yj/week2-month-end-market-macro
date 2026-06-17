@@ -4507,7 +4507,7 @@ def check_app_submission(
     if target_root.exists():
         secret_refs: list[str] = []
         for path in sorted(target_root.rglob("*.py")):
-            if not path.is_file():
+            if not path.is_file() or not should_scan_submission_file(path):
                 continue
             text = path.read_text(encoding="utf-8", errors="replace")
             if "st.secrets" in text or "streamlit.secrets" in text:
