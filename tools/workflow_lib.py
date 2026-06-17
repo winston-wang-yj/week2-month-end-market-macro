@@ -4372,7 +4372,9 @@ def should_scan_submission_file(path: Path) -> bool:
         ".pytest_cache",
         ".ruff_cache",
         "__pycache__",
+        "docs",
         "results",
+        "tools",
         ".venv",
         "venv",
     }
